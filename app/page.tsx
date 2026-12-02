@@ -1,13 +1,14 @@
 "use client"
 
+{/* chci pridat live checklist password a strength meter */}
+
 import useConfirm from "@/hooks/useConfirm";
 import useToggle from "@/hooks/useToggle";
-import { Eye, EyeOff } from "lucide-react";
+import { Check, Eye, EyeOff, X } from "lucide-react";
 
 export default function Home() {
 
   const {value: passwordValue, toggle: passwordToggle} = useToggle();
-  const {value: helpValue, toggle: helpToggle} = useToggle();
 
   const {password, confirmText, inputValue, passwordCheck} = useConfirm();
 
@@ -38,25 +39,19 @@ export default function Home() {
           </button>
         </div>
 
-        <div className="flex flex-row gap-5 text-xl">
-          <button className=" cursor-pointer text-blue-500 hover:text-blue-700"
-            type="button"
-            onClick={() => {
-              helpToggle();
-            }}
-          >
-            {
-              helpValue ? "Show less:" : "Show more:"
-            }
-          </button>
-
-          {
-            helpValue && 
-            <p>
-              Must have 8 characters, 1 number, 1 symbol
-            </p>
-          }
-
+        <div className="flex flex-col gap-3 text-xl">
+          <p>
+            Must have:
+          </p>
+          <p className="flex gap-5 items-center">
+            8 characters {password.length >= 8 ? <Check color="green" /> : <X color="red" />}
+          </p>
+          <p className="flex gap-5 items-center">
+            1 number {/\d/.test(password) ? <Check color="green" /> : <X color="red" />}
+          </p>
+          <p className="flex gap-5 items-center">
+            1 symbol {/[!@#$%^&*+-]/.test(password) ? <Check color="green" /> : <X color="red" />}
+          </p>
         </div>
 
         <button className=" self-start text-xl cursor-pointer outline-2 outline-black w-50 h-15 rounded-md hover:outline-none hover:text-white hover:bg-gray-600 active:opacity-70"
