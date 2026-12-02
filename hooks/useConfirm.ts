@@ -18,7 +18,7 @@ export default function useConfirm(){
   }, [confirmText]);
 
   function passwordCheck(){
-    if(password.length >= 8 && /\d/.test(password) && /[!@#$%^&*+-]/.test(password)){
+    if(charactersCheck() && numberCheck() && symbolCheck()){
       setConfirmText("Passed!");
     }
     else{
@@ -30,5 +30,17 @@ export default function useConfirm(){
     setPassword(event.target.value);
   }
 
-  return {password, confirmText, inputValue, passwordCheck}
+  function charactersCheck(){
+    return password.length >= 8;
+  }
+
+  function numberCheck(){
+    return /\d/.test(password);
+  }
+
+  function symbolCheck(){
+    return /[!@#$%^&*+-]/.test(password);
+  }
+
+  return {password, confirmText, inputValue, passwordCheck, charactersCheck, numberCheck, symbolCheck}
 }

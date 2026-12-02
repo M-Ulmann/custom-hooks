@@ -10,7 +10,7 @@ export default function Home() {
 
   const {value: passwordValue, toggle: passwordToggle} = useToggle();
 
-  const {password, confirmText, inputValue, passwordCheck} = useConfirm();
+  const {password, confirmText, inputValue, passwordCheck, charactersCheck, symbolCheck, numberCheck} = useConfirm();
 
   return (
     <>
@@ -44,13 +44,13 @@ export default function Home() {
             Must have:
           </p>
           <p className="flex gap-5 items-center">
-            8 characters {password.length >= 8 ? <Check color="green" /> : <X color="red" />}
+            8 characters {charactersCheck() ? <Check color="green" /> : <X color="red" />}
           </p>
           <p className="flex gap-5 items-center">
-            1 number {/\d/.test(password) ? <Check color="green" /> : <X color="red" />}
+            1 number {numberCheck() ? <Check color="green" /> : <X color="red" />}
           </p>
           <p className="flex gap-5 items-center">
-            1 symbol {/[!@#$%^&*+-]/.test(password) ? <Check color="green" /> : <X color="red" />}
+            1 symbol {symbolCheck() ? <Check color="green" /> : <X color="red" />}
           </p>
         </div>
 
