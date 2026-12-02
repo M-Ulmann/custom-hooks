@@ -1,16 +1,15 @@
 "use client"
 
-{/* chci pridat live checklist password a strength meter */}
-
 import useConfirm from "@/hooks/useConfirm";
 import useToggle from "@/hooks/useToggle";
 import { Check, Eye, EyeOff, X } from "lucide-react";
+import clsx from "clsx";
 
 export default function Home() {
 
   const {value: passwordValue, toggle: passwordToggle} = useToggle();
 
-  const {password, confirmText, inputValue, passwordCheck, charactersCheck, symbolCheck, numberCheck} = useConfirm();
+  const {password, confirmText, inputValue, passwordCheck, charactersCheck, symbolCheck, numberCheck, strength} = useConfirm();
 
   return (
     <>
@@ -37,6 +36,17 @@ export default function Home() {
               passwordValue ? <EyeOff size={25}/> : <Eye size={25}/>
             }
           </button>
+
+          <p className={clsx("text-xl font-bold",
+            strength === "Bad" ? "text-red-700" :
+              strength === "Minimum" ? "text-orange-500" :
+                strength === "Great" ? "text-green-500" :
+                  strength === "Perfect" && "text-green-700"
+          )}>
+            {
+              strength
+            }
+          </p>
         </div>
 
         <div className="flex flex-col gap-3 text-xl">

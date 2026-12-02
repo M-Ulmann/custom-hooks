@@ -18,12 +18,16 @@ export default function useConfirm(){
   }, [confirmText]);
 
   function passwordCheck(){
-    if(charactersCheck() && numberCheck() && symbolCheck()){
+    if(minimumRequirement()){
       setConfirmText("Passed!");
     }
     else{
       setConfirmText("Try again!");
     }
+  }
+
+  function minimumRequirement(){
+    return charactersCheck() && numberCheck() && symbolCheck();
   }
 
   function inputValue(event: ChangeEvent<HTMLInputElement, HTMLInputElement>){
@@ -42,5 +46,27 @@ export default function useConfirm(){
     return /[!@#$%^&*+-]/.test(password);
   }
 
-  return {password, confirmText, inputValue, passwordCheck, charactersCheck, numberCheck, symbolCheck}
+
+  let strength;  
+
+  if(minimumRequirement() && 
+  password.length > 15 && 
+  ((password.match(/\d/g)?.length ?? 0) >= 3 && 
+  ((password.match(/[!@#$%^&*+-]/g) ?? []).length) >= 3)){
+    strength = "Perfect";
+  }
+  else if(minimumRequirement() && 
+  password.length > 15 && 
+  ((password.match(/\d/g)?.length ?? 0) >= 3 || 
+  ((password.match(/[!@#$%^&*+-]/g) ?? []).length) >= 3)){
+    strength = "Great";
+  }
+  else if(minimumRequirement()){
+    strength = "Minimum";
+  }
+  else{
+    strength = "Bad";
+  }
+
+  return {password, confirmText, inputValue, passwordCheck, charactersCheck, numberCheck, symbolCheck, strength}
 }
